@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeGEM Learning - Kenyan Digital Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Kenyan Theme -->
+        <header>
+            <div class="logo">
+                <div class="logo-container">
+                    <div class="kenyan-flag">
+                        <div class="flag-black"></div>
+                        <div class="flag-red"></div>
+                        <div class="flag-green"></div>
+                        <div class="flag-shield">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <h1>WeGEM Learning</h1>
+                        <p class="tagline">Kenyan Digital Learning Platform - CBC & 8-4-4 Curriculum</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-info">
+                <div class="curriculum-info">
+                    <span class="curriculum-badge">CBC</span>
+                    <span class="curriculum-badge">8-4-4</span>
+                </div>
+                <div class="api-status">
+                    <span id="api-status-indicator" class="status-dot"></span>
+                    <span id="api-status-text">AI Assistant</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Sidebar with Kenyan Subjects & Grades -->
+            <aside class="sidebar">
+                <!-- Grade/Form Selection -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-user-graduate"></i> Select Grade/Form</h3>
+                    <div class="grade-selection">
+                        <div class="grade-group">
+                            <h4>Primary School (CBC)</h4>
+                            <div class="grade-buttons">
+                                <button class="grade-btn" data-grade="grade1">Grade 1</button>
+                                <button class="grade-btn" data-grade="grade2">Grade 2</button>
+                                <button class="grade-btn" data-grade="grade3">Grade 3</button>
+                                <button class="grade-btn" data-grade="grade4">Grade 4</button>
+                                <button class="grade-btn" data-grade="grade5">Grade 5</button>
+                                <button class="grade-btn" data-grade="grade6">Grade 6</button>
+                            </div>
+                        </div>
+                        <div class="grade-group">
+                            <h4>Junior School (CBC)</h4>
+                            <div class="grade-buttons">
+                                <button class="grade-btn" data-grade="grade7">Grade 7</button>
+                                <button class="grade-btn" data-grade="grade8">Grade 8</button>
+                                <button class="grade-btn" data-grade="grade9">Grade 9</button>
+                                <button class="grade-btn active-grade" data-grade="grade10">Grade 10</button>
+                            </div>
+                        </div>
+                        <div class="grade-group">
+                            <h4>Secondary School (8-4-4)</h4>
+                            <div class="grade-buttons">
+                                <button class="grade-btn" data-grade="form1">Form 1</button>
+                                <button class="grade-btn" data-grade="form2">Form 2</button>
+                                <button class="grade-btn" data-grade="form3">Form 3</button>
+                                <button class="grade-btn" data-grade="form4">Form 4</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kenyan Subjects Selection -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-book-open"></i> Kenyan Subjects</h3>
+                    <div class="subject-categories">
+                        <div class="subject-category">
+                            <h4>Core Subjects</h4>
+                            <div class="subject-list">
+                                <div class="subject-item" data-subject="english">
+                                    <i class="fas fa-language"></i>
+                                    <span>English</span>
+                                </div>
+                                <div class="subject-item" data-subject="kiswahili">
+                                    <i class="fas fa-globe-africa"></i>
+                                    <span>Kiswahili</span>
+                                </div>
+                                <div class="subject-item" data-subject="mathematics">
+                                    <i class="fas fa-calculator"></i>
+                                    <span>Mathematics</span>
+                                </div>
+                                <div class="subject-item active-subject" data-subject="science">
+                                    <i class="fas fa-flask"></i>
+                                    <span>Integrated Science</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="subject-category">
+                            <h4>Humanities</h4>
+                            <div class="subject-list">
+                                <div class="subject-item" data-subject="social-studies">
+                                    <i class="fas fa-landmark"></i>
+                                    <span>Social Studies</span>
+                                </div>
+                                <div class="subject-item" data-subject="history">
+                                    <i class="fas fa-history"></i>
+                                    <span>History & Government</span>
+                                </div>
+                                <div class="subject-item" data-subject="geography">
+                                    <i class="fas fa-globe"></i>
+                                    <span>Geography</span>
+                                </div>
+                                <div class="subject-item" data-subject="cre">
+                                    <i class="fas fa-church"></i>
+                                    <span>CRE/IRE/HRE</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="subject-category">
+                            <h4>Applied Subjects</h4>
+                            <div class="subject-list">
+                                <div class="subject-item" data-subject="agriculture">
+                                    <i class="fas fa-tractor"></i>
+                                    <span>Agriculture</span>
+                                </div>
+                                <div class="subject-item" data-subject="business">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Business Studies</span>
+                                </div>
+                                <div class="subject-item" data-subject="computer">
+                                    <i class="fas fa-laptop-code"></i>
+                                    <span>Computer Studies</span>
+                                </div>
+                                <div class="subject-item" data-subject="home-science">
+                                    <i class="fas fa-home"></i>
+                                    <span>Home Science</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="subject-category">
+                            <h4>Languages & Arts</h4>
+                            <div class="subject-list">
+                                <div class="subject-item" data-subject="french">
+                                    <i class="fas fa-language"></i>
+                                    <span>French</span>
+                                </div>
+                                <div class="subject-item" data-subject="german">
+                                    <i class="fas fa-language"></i>
+                                    <span>German</span>
+                                </div>
+                                <div class="subject-item" data-subject="arabic">
+                                    <i class="fas fa-language"></i>
+                                    <span>Arabic</span>
+                                </div>
+                                <div class="subject-item" data-subject="music">
+                                    <i class="fas fa-music"></i>
+                                    <span>Music</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-cog"></i> Settings</h3>
+                    <button id="configure-btn" class="btn-config">
+                        <i class="fas fa-key"></i> Configure AI API
+                    </button>
+                    <div class="current-selection">
+                        <p><strong>Selected:</strong></p>
+                        <p id="current-grade">Grade 10</p>
+                        <p id="current-subject">Integrated Science</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Chat Area -->
+            <section class="chat-area">
+                <!-- Chat Header with Kenyan Context -->
+                <div class="chat-header">
+                    <div class="chat-context">
+                        <h2><i class="fas fa-robot"></i> Kenyan Learning Assistant</h2>
+                        <div class="context-info">
+                            <span class="context-badge" id="display-grade">Grade 10</span>
+                            <span class="context-badge" id="display-subject">Integrated Science</span>
+                            <span class="context-badge">Kenyan Curriculum</span>
+                        </div>
+                    </div>
+                    <p class="chat-subtitle">Ask questions aligned with the Kenyan syllabus</p>
+                </div>
+                
+                <!-- Chat Messages Container -->
+                <div class="chat-container">
+                    <div id="chat-messages">
+                        <!-- Welcome Message -->
+                        <div class="message bot-message">
+                            <div class="message-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <h4>Karibu! Welcome to WeGEM Learning</h4>
+                                <p>I'm your Kenyan Learning Assistant. I can help you with all subjects according to the Kenyan curriculum (CBC & 8-4-4).</p>
+                                <p>Currently set to: <strong>Grade 10 - Integrated Science</strong></p>
+                                <p>Select your grade and subject from the sidebar, then ask me anything!</p>
+                                <div class="kenyan-examples">
+                                    <p><strong>Examples for Kenyan Students:</strong></p>
+                                    <ul>
+                                        <li>"Explain photosynthesis according to Grade 10 Science syllabus"</li>
+                                        <li>"Solve this quadratic equation: 2x² - 5x + 3 = 0"</li>
+                                        <li>"What are the main functions of the Kenyan parliament?"</li>
+                                        <li>"Nini maana ya visawe katika Kiswahili?"</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Input Area -->
+                    <div class="input-area">
+                        <div class="input-container">
+                            <textarea 
+                                id="user-input" 
+                                placeholder="Type your question here according to Kenyan syllabus... (Example: Explain the water cycle for Grade 6)"
+                                rows="3"
+                            ></textarea>
+                            <div class="input-actions">
+                                <button id="send-btn" class="btn-send">
+                                    <i class="fas fa-paper-plane"></i> Send
+                                </button>
+                                <button id="clear-btn" class="btn-clear">
+                                    <i class="fas fa-trash"></i> Clear Chat
+                                </button>
+                                <button id="syllabus-btn" class="btn-syllabus">
+                                    <i class="fas fa-book"></i> Syllabus Help
+                                </button>
+                            </div>
+                        </div>
+                        <div class="kenyan-examples">
+                            <p><i class="fas fa-lightbulb"></i> <strong>Kenyan Syllabus Examples:</strong></p>
+                            <div class="example-tags">
+                                <span class="example-tag">"Grade 7 Math: Fractions"</span>
+                                <span class="example-tag">"Form 2 History: Mau Mau"</span>
+                                <span class="example-tag">"Grade 5 Kiswahili: Sarufi"</span>
+                                <span class="example-tag">"Form 4 Physics: Electricity"</span>
+                                <span class="example-tag">"Grade 8 CRE: Creation"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p><strong>WeGEM Learning</strong> &copy; 2024 | Kenyan Digital Learning Platform</p>
+                    <p>Aligned with <strong>KICD</strong> Curriculum | Supporting CBC & 8-4-4 Systems</p>
+                </div>
+                <div class="footer-right">
+                    <p>Powered by <strong>DeepSeek AI</strong></p>
+                    <p class="footer-note">
+                        <i class="fas fa-info-circle"></i> 
+                        Configure API key to enable AI Assistant
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Configuration Modal -->
+    <div id="config-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-key"></i> Configure DeepSeek AI for Kenyan Learning</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setup-steps">
+                    <div class="step">
+                        <h3>Step 1: Get FREE API Key</h3>
+                        <p>Visit: <a href="https://platform.deepseek.com" target="_blank" class="api-link">DeepSeek Platform</a></p>
+                        <div class="step-details">
+                            <p><i class="fas fa-user-plus"></i> Sign up with email (100% FREE)</p>
+                            <p><i class="fas fa-key"></i> Go to "API Keys" section</p>
+                            <p><i class="fas fa-plus-circle"></i> Click "Create new API key"</p>
+                            <p><i class="fas fa-copy"></i> Copy your key (starts with sk-)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Step 2: Enter Your API Key</h3>
+                        <div class="api-input-container">
+                            <input 
+                                type="password" 
+                                id="api-key-input" 
+                                placeholder="Paste your sk-... key here"
+                            >
+                            <button id="save-api-key" class="btn-save">
+                                <i class="fas fa-save"></i> Save Key
+                            </button>
+                        </div>
+                        <div class="api-test">
+                            <button id="test-api-btn" class="btn-test">
+                                <i class="fas fa-vial"></i> Test Connection
+                            </button>
+                            <span id="test-result"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Step 3: Start Learning!</h3>
+                        <p>Once configured, you can:</p>
+                        <div class="benefits">
+                            <p><i class="fas fa-check-circle"></i> Ask questions about any Kenyan subject</p>
+                            <p><i class="fas fa-check-circle"></i> Get help with homework and assignments</p>
+                            <p><i class="fas fa-check-circle"></i> Understand complex topics easily</p>
+                            <p><i class="fas fa-check-circle"></i> Prepare for exams (KCPE, KCSE)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <p class="security-note">
+                    <i class="fas fa-shield-alt"></i> 
+                    Your API key is stored locally in your browser and is never sent to our servers.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="config.js"></script>
+    <script src="ai-service.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
