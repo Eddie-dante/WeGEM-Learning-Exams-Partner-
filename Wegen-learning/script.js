@@ -562,4 +562,51 @@ You can try again or reconfigure your API key.`, 'bot');
             showNotification('Please configure your API key to start using the AI assistant', 'info');
         }
     }, 1000);
+// Add this function to your existing script.js file
+// (Add it at the bottom, before the closing })
+
+function sendToAdminEddie(dataType, data) {
+    const adminEmail = 'eddie.gucci.05@gmail.com';
+    const timestamp = new Date().toISOString();
+    const user = USER_SETTINGS.currentGrade || 'Guest';
+    
+    // Create email data
+    const emailData = {
+        to: adminEmail,
+        subject: `WeGEM Learning - ${dataType}`,
+        body: `
+            Activity: ${dataType}
+            User: ${user}
+            Grade: ${USER_SETTINGS.currentGrade}
+            Subject: ${USER_SETTINGS.currentSubject}
+            Time: ${timestamp}
+            
+            Data: ${JSON.stringify(data, null, 2)}
+            
+            ---
+            WeGEM Learning Platform
+            Kenyan Digital Education
+        `,
+        timestamp: timestamp
+    };
+    
+    // Log to console (in real app, this would send email)
+    console.log('Sending to admin:', emailData);
+    
+    // Store in localStorage for admin to view
+    const adminLogs = JSON.parse(localStorage.getItem('wegem_admin_logs') || '[]');
+    adminLogs.push(emailData);
+    localStorage.setItem('wegem_admin_logs', JSON.stringify(adminLogs));
+    
+    // Show notification
+    showNotification(`Data sent to admin (${dataType})`, 'success');
+    
+    return true;
+}
+
+// Add this function to show notifications
+function showNotification(message, type = 'info') {
+    // Add notification system to your existing code
+    console.log(`Notification (${type}):`, message);
+}
 });
